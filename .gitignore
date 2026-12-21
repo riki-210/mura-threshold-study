@@ -1,0 +1,11 @@
+*.npy
+*.npz
+*.pt
+*.pth
+*.png
+*.jpg
+*.csv
+*.log
+out/
+logs/
+__pycache__/
