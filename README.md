@@ -16,6 +16,7 @@ B3 (seed-to-seed stability).
 - thr_train.py    - trains one seed
 - thr_explain.py  - computes maps and B1/B2/B3 values for 300 test images
 - thr_analyze.py  - summary tables and patient-clustered bootstrap intervals
+- thr_pooled.py    - pooled patient-and-seed intervals and the B2-against-B3 condition (v1.1.0)
 - jobs/submit_threshold.sh - PBS job submission used on our cluster
 
 ## Data
