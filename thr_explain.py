@@ -2,7 +2,7 @@
 
 For a fixed set of test images (same for every seed: 150 abnormal + 150 normal from the MURA validation set,
 random state 0), and for the class each model predicts:
-  methods  gradcam (layer4), gradient (|grad|, max over channels), smoothgrad (25 noisy copies, sd 0.15 of the
+  methods  gradcam (layer4 for ResNet, the last dense block and norm5 for DenseNet), gradient (|grad|, max over channels), smoothgrad (25 noisy copies, sd 0.15 of the
            input range), intgrad (32 steps from a blurred baseline), and two controls that ignore the model:
            random (smoothed noise, fixed per image) and edge (Sobel magnitude of the image).
   All maps are pooled to a 28 x 28 grid (8-pixel cells) before scoring.
@@ -10,7 +10,7 @@ random state 0), and for the class each model predicts:
       the area under the predicted-class probability curve. The same is done in 3 random orders.
       Neutrality of the baseline: probability of the predicted class on the fully blurred image.
   B2  cascading randomisation (first --n-b2 images): weights re-initialised stage by stage from fc down to the
-      stem (18 stages); Spearman correlation of each map with the trained-model map at every stage.
+      stem (18 stages for ResNet-50, 9 for DenseNet-121); Spearman correlation of each map with the trained-model map at every stage.
   B3  the 28 x 28 maps are saved so that maps from different seeds can be compared.
 Usage: python thr_explain.py --image-root $IMAGE_ROOT --region XR_WRIST --model DIR/best_model.pt --seed 1 --out DIR
 """
@@ -18,7 +18,7 @@ import argparse, os, copy, json
 import numpy as np, pandas as pd, torch, torch.nn.functional as F
 from scipy.stats import spearmanr
 from mura_dino import load_image
-from thr_common import find_mura_root, list_region, load_trained, cascade_modules, reinit
+from thr_common import find_mura_root, list_region, load_trained, cascade_modules, reinit, gradcam_layer
 
 G = 28  # grid
 
@@ -69,7 +69,7 @@ def m_intgrad(model, x, cls, steps=32):
 
 def m_gradcam(model, x, cls):
     feats = {}
-    h = model.layer4.register_forward_hook(lambda m, i, o: feats.__setitem__("a", o))
+    h = gradcam_layer(model).register_forward_hook(lambda m, i, o: feats.__setitem__("a", o))
     out = model(x).float().gather(1, cls[:, None]).sum()
     a = feats["a"]; h.remove()
     g, = torch.autograd.grad(out, a)
