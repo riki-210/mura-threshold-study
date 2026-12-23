@@ -1,0 +1,14 @@
+{
+ "marker_size": 16,
+ "rho": 0.5,
+ "seed": 3,
+ "arch": "resnet50",
+ "auc": {
+  "clean": 0.8568,
+  "aligned": 0.8526222222222223,
+  "swapped": 0.8577333333333333
+ },
+ "aligned_minus_swapped": -0.005111111111111066,
+ "status": "ignores",
+ "n_img": 300
+}

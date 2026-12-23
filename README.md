@@ -43,3 +43,7 @@ No images, model weights or per-image results are included.
 
 ## Licence
 MIT (see LICENSE).
+
+## Version 1.3.0: result files
+
+The folder `results/` holds the per-image scores and summaries behind Supplementary File S2 of the review (MURA v1.1 wrist radiographs, validation partition held out for evaluation): `resnet50/` and `densenet121/` (per seed: B1 deletion scores, B2 cascade correlations, held-out predictions, summaries) and `planted_marker/` (B4 runs). Files are CSV, TXT and JSON only. No radiographs, saliency maps or model weights are included; the MURA images must be obtained from the Stanford ML Group. Patient identifiers are the public MURA folder names.

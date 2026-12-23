@@ -1,0 +1,42 @@
+seeds [1, 2, 3]; B1 images 300 from 167 patients; resamples 2000
+B2 images 100 from 59 patients; methods ['gradcam', 'gradient', 'smoothgrad', 'intgrad', 'edge']
+
+== B1: pooled over patients and seeds
+    method  estimate   lo95   hi95 pass_0.00 pass_0.05  pass_0.10  pass_0.20
+   gradcam     0.033 -0.044  0.112     False     False      False      False
+  gradient     0.007 -0.044  0.072     False     False      False      False
+smoothgrad    -0.195 -0.255 -0.127     False     False      False      False
+   intgrad     0.042 -0.049  0.143     False     False      False      False
+    random    -0.079 -0.125 -0.025     False     False      False      False
+      edge    -0.030 -0.121  0.059     False     False      False      False
+
+== B2: pooled over patients and seeds
+    method  estimate  lo95  hi95  pass_0.10  pass_0.20 pass_0.30 pass_0.40
+   gradcam     0.307 0.196 0.434      False      False     False     False
+  gradient     0.503 0.472 0.536      False      False     False     False
+smoothgrad     0.250 0.199 0.302      False      False     False      True
+   intgrad     0.815 0.788 0.840      False      False     False     False
+      edge     1.000 1.000 1.000      False      False     False     False
+
+== per-seed means (points for Figure 3)
+seed                 1      2      3
+test method                         
+B1   edge       -0.115  0.044 -0.020
+     gradcam    -0.032  0.086  0.044
+     gradient   -0.032  0.054  0.000
+     intgrad    -0.046  0.117  0.055
+     random     -0.097 -0.034 -0.106
+     smoothgrad -0.231 -0.126 -0.228
+B2   edge        1.000  1.000  1.000
+     gradcam     0.287  0.194  0.438
+     gradient    0.480  0.506  0.525
+     intgrad     0.830  0.806  0.808
+     smoothgrad  0.200  0.272  0.278
+
+== B2 against B3 (agreement between retrained models) on the B2 images
+    method  b3_mean_rho  b3_median_rho  b2_mean_abs_rho  b3_minus_b2  lo95  hi95  below_b3
+   gradcam        0.678          0.757            0.307        0.372 0.251 0.490      True
+  gradient        0.692          0.698            0.503        0.188 0.154 0.218      True
+smoothgrad        0.643          0.654            0.250        0.393 0.317 0.459      True
+   intgrad        0.882          0.896            0.815        0.067 0.050 0.086      True
+      edge        1.000          1.000            1.000        0.000 0.000 0.000     False
